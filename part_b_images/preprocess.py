@@ -2,7 +2,7 @@ import os
 
 import numpy as np
 from sklearn.model_selection import train_test_split
-from skimage import io, transform
+from skimage import color, io, transform
 from skimage.feature import hog
 
 IMG_SIZE = (64, 64, 3)
@@ -35,7 +35,12 @@ def load_data(path):
                 image, pixels_per_cell=(16, 16), cells_per_block=(2, 2), channel_axis=-1
             )
 
-            features.append(hog_features)
+            hsv = color.rgb2hsv(image)
+            color_features = np.concatenate(
+                [np.histogram(hsv[..., c], bins=16, range=(0, 1))[0] for c in range(3)]
+            ) / (IMG_SIZE[0] * IMG_SIZE[1])
+
+            features.append(np.concatenate([hog_features, color_features]))
             labels.append(class_name)
 
     evidence = np.array(features)
