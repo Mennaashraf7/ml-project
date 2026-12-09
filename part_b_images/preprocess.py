@@ -27,26 +27,28 @@ def load_data(path):
             if not file_name.lower().endswith((".jpg", ".jpeg", ".png")):
                 continue
 
-            image = io.imread(file_path)
-
-            image = transform.resize(image, IMG_SIZE)
-
-            hog_features = hog(
-                image, pixels_per_cell=(16, 16), cells_per_block=(2, 2), channel_axis=-1
-            )
-
-            hsv = color.rgb2hsv(image)
-            color_features = np.concatenate(
-                [np.histogram(hsv[..., c], bins=16, range=(0, 1))[0] for c in range(3)]
-            ) / (IMG_SIZE[0] * IMG_SIZE[1])
-
-            features.append(np.concatenate([hog_features, color_features]))
+            features.append(extract_features(io.imread(file_path)))
             labels.append(class_name)
 
     evidence = np.array(features)
     labels = np.array(labels)
 
     return evidence, labels
+
+
+def extract_features(image):
+    image = transform.resize(image, IMG_SIZE)
+
+    hog_features = hog(
+        image, pixels_per_cell=(16, 16), cells_per_block=(2, 2), channel_axis=-1
+    )
+
+    hsv = color.rgb2hsv(image)
+    color_features = np.concatenate(
+        [np.histogram(hsv[..., c], bins=16, range=(0, 1))[0] for c in range(3)]
+    ) / (IMG_SIZE[0] * IMG_SIZE[1])
+
+    return np.concatenate([hog_features, color_features])
 
 
 def split_data(evidence, labels):
