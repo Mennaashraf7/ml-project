@@ -18,7 +18,11 @@ sys.path += [str(ROOT / "part_b_images"), str(ROOT / "part_c_text")]
 from preprocess import extract_features  # noqa: E402
 from text_utils import clean_text  # noqa: E402
 
-BIKE_MODEL_PATH = ROOT / "models" / "bike_knn.joblib"
+BIKE_MODEL_PATHS = {
+    "KNN": ROOT / "models" / "knn_model.joblib",
+    "Linear Regression": ROOT / "models" / "linear_regression_model.joblib",
+}
+BIKE_PREPROCESSOR_PATH = ROOT / "models" / "preprocessor.joblib"
 TEXT_MODEL_PATH = ROOT / "models" / "text_logreg.joblib"
 FLOWER_MODELS_DIR = ROOT / "part_b_images" / "saved_models"
 
@@ -54,19 +58,21 @@ def read_bike_inputs():
     return pd.DataFrame([values])
 
 
-def predict_bike_rentals(bundle, inputs):
-    features = bundle["preprocessor"].transform(inputs)
-    return bundle["model"].predict(features)[0]
+def predict_bike_rentals(model, inputs):
+    features = load_model(BIKE_PREPROCESSOR_PATH).transform(inputs)
+    return model.predict(features)[0]
 
 
 def show_bike_tab():
     st.header("Predict hourly bike rentals")
-    if not BIKE_MODEL_PATH.exists():
-        return warn_missing(BIKE_MODEL_PATH)
+    model_path = BIKE_MODEL_PATHS[st.selectbox("Model", list(BIKE_MODEL_PATHS), key="bike_model")]
+    for path in (model_path, BIKE_PREPROCESSOR_PATH):
+        if not path.exists():
+            return warn_missing(path)
 
     inputs = read_bike_inputs()
     if st.button("Predict rentals"):
-        rentals = predict_bike_rentals(load_model(BIKE_MODEL_PATH), inputs)
+        rentals = predict_bike_rentals(load_model(model_path), inputs)
         st.success(f"Predicted rentals: **{rentals:.0f}** bikes")
 
 
