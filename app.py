@@ -23,7 +23,10 @@ BIKE_MODEL_PATHS = {
     "Linear Regression": ROOT / "models" / "linear_regression_model.joblib",
 }
 BIKE_PREPROCESSOR_PATH = ROOT / "models" / "preprocessor.joblib"
-TEXT_MODEL_PATH = ROOT / "models" / "text_logreg.joblib"
+TEXT_MODEL_PATHS = {
+    "Logistic Regression": ROOT / "models" / "text_logreg.joblib",
+    "Linear SVM": ROOT / "models" / "text_svm.joblib",
+}
 FLOWER_MODELS_DIR = ROOT / "part_b_images" / "saved_models"
 
 
@@ -134,18 +137,24 @@ def show_flower_tab():
 # ---------- Part C: BBC news (text) ----------
 
 def predict_category(bundle, text):
-    features = bundle["tfidf"].transform([clean_text(text)])
+    vectorizer = bundle.get("tfidf") or bundle.get("vectorizer")
+    features = vectorizer.transform([clean_text(text)])
     return bundle["model"].predict(features)[0]
 
 
 def show_text_tab():
     st.header("Classify a news article")
-    if not TEXT_MODEL_PATH.exists():
-        return warn_missing(TEXT_MODEL_PATH)
+    model_name = st.selectbox("Model", list(TEXT_MODEL_PATHS), key="text_model")
+    model_path = TEXT_MODEL_PATHS[model_name]
+    if not model_path.exists():
+        return warn_missing(model_path)
 
     text = st.text_area("Paste the article text", height=200)
-    if st.button("Predict category") and text.strip():
-        st.success(f"Category: **{predict_category(load_model(TEXT_MODEL_PATH), text)}**")
+    if st.button("Predict category"):
+        if not text.strip():
+            st.warning("Please enter the article text first.")
+        else:
+            st.success(f"Category ({model_name}): **{predict_category(load_model(model_path), text)}**")
 
 
 def main():
