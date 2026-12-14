@@ -26,6 +26,7 @@ BIKE_PREPROCESSOR_PATH = ROOT / "models" / "preprocessor.joblib"
 TEXT_MODEL_PATHS = {
     "Logistic Regression": ROOT / "models" / "text_logreg.joblib",
     "Linear SVM": ROOT / "models" / "text_svm.joblib",
+    "Voting Ensemble (LR + SVM)": ROOT / "models" / "text_voting.joblib",
 }
 FLOWER_MODELS_DIR = ROOT / "part_b_images" / "saved_models"
 
