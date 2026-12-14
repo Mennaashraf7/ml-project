@@ -12,7 +12,7 @@ predictions.
 | **A** | Numerical Regression | Bike Sharing Dataset (`hour.csv`) | Linear Regression, KNN Regressor |
 | **B** | Image Classification | Flowers Recognition | KNN Classifier, Logistic Regression, K-Means |
 | **C** | Text Classification | BBC News | Logistic Regression, Linear SVM |
-
+| **D** | GUI | Streamlit application | Loads saved models; does not train models |
 
 The notebooks also include additional implementations and ensemble
 experiments described below.
