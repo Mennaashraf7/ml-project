@@ -6,26 +6,13 @@ predictions.
 
 ## Project overview
 
-  -----------------------------------------------------------------------
-  Part              Task              Dataset           Main models
-  ----------------- ----------------- ----------------- -----------------
-  A                 Numerical         Bike Sharing      Linear
-                    regression        Dataset           Regression, KNN
-                                      (`hour.csv`)      Regressor
 
-  B                 Image             Flowers           KNN Classifier,
-                    classification    Recognition       Logistic
-                                                        Regression,
-                                                        K-Means
+| Part | Task | Dataset | Main Models |
+| :--- | :--- | :--- | :--- |
+| **A** | Numerical Regression | Bike Sharing Dataset (`hour.csv`) | Linear Regression, KNN Regressor |
+| **B** | Image Classification | Flowers Recognition | KNN Classifier, Logistic Regression, K-Means |
+| **C** | Text Classification | BBC News | Logistic Regression, Linear SVM |
 
-  C                 Text              BBC News          Logistic
-                    classification                      Regression,
-                                                        Linear SVM
-
-  D                 GUI               Streamlit         Loads saved
-                                      application       models; does not
-                                                        train models
-  -----------------------------------------------------------------------
 
 The notebooks also include additional implementations and ensemble
 experiments described below.
